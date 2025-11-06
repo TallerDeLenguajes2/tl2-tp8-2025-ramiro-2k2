@@ -1,0 +1,32 @@
+@model SistemaPresupuestos.Models.Producto
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Tarjeta principal -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white text-center rounded-top-4">
+                    <h4 class="mb-0">Detalle del Producto</h4>
+                </div>
+
+                <div class="card-body bg-light">
+                    <div class="mb-3">
+                        <h5 class="text-secondary mb-1">Descripción</h5>
+                        <p class="fs-5 fw-semibold">@Model.Descripcion</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h5 class="text-secondary mb-1">Precio</h5>
+                        <p class="fs-5 text-success fw-bold">$@Model.Precio</p>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white text-center">
+                    <a asp-action="Index" class="btn btn-secondary btn-zoom">Volver</a>
+                    <a asp-action="Update" asp-route-id="@Model.IdProducto" class="btn btn-primary btn-zoom">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@Model.IdProducto" class="btn btn-danger btn-zoom">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

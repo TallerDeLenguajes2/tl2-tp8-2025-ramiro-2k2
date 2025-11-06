@@ -1,0 +1,79 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+/* Redondear bordes y mejorar contraste de la tabla */
+.table-dark {
+  border-radius: 10px;
+  overflow: hidden; /* evita que el borde redondeado se corte */
+}
+
+/* Dar un ligero color de fondo a las filas al pasar el mouse */
+.table-dark tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Suavizar bordes de las celdas */
+.table-dark th,
+.table-dark td {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Sombras para destacar la tabla sobre el fondo */
+.table-dark {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.btn-zoom {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-zoom:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.25);
+}
+
+/* Suavizar sombra y redondeo de cards */
+.card {
+  border-radius: 1rem;
+}
+
+.card-header {
+  border-top-left-radius: 1rem !important;
+  border-top-right-radius: 1rem !important;
+}
+
+.card-footer {
+  border-bottom-left-radius: 1rem !important;
+  border-bottom-right-radius: 1rem !important;
+}

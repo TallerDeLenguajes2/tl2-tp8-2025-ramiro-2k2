@@ -1,0 +1,24 @@
+@model SistemaPresupuestos.Models.Producto
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-danger text-white text-center">
+                    <h4 class="mb-0">Eliminar Producto</h4>
+                </div>
+                <div class="card-body text-center">
+                    <p class="fs-5">¿Seguro que querés eliminar este producto?</p>
+                    <p class="fw-bold">@Model.Descripcion</p>
+                    <p class="text-muted">$@Model.Precio</p>
+
+                    <form asp-action="Delete" method="post" class="d-flex justify-content-center gap-3">
+                        <input type="hidden" asp-for="IdProducto" />
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

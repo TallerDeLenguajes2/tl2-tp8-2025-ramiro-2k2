@@ -1,0 +1,31 @@
+@model List<SistemaPresupuestos.Models.Producto>
+
+<h2>Lista de Productos</h2>
+
+<p>
+    <a class="btn btn-primary btn-zoom" asp-action="Create">Nuevo Producto</a>
+</p>
+
+<table class="table table-dark table-hover align-middle shadow-sm rounded">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Descripcion</td>
+            <td>@p.Precio</td>
+            <td>
+                <a class="btn btn-sm btn-success btn-zoom" asp-action="Details" asp-route-id="@p.IdProducto">Ver</a>
+                <a class="btn btn-sm btn-primary btn-zoom" asp-action="Update" asp-route-id="@p.IdProducto">Editar</a>
+                <a class="btn btn-sm btn-danger btn-zoom" asp-action="Delete" asp-route-id="@p.IdProducto">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
