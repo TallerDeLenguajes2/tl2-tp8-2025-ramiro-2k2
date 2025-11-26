@@ -1,21 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SistemaPresupuestos.Models;
 using SistemaPresupuestos.Repositories;
+using SistemaPresupuestos.Web.ViewModels;
 
-namespace SistemaPresupuestos.Controllers
-{
-    // Controlador que gestiona los presupuestos
+namespace SistemaPresupuestos.Controllers;
+
     public class PresupuestosController : Controller
     {
-        private readonly PresupuestoRepository _repo;
+        private readonly IPresupuestoRepository _repo;
+        private readonly IProductoRepository _productoRepo;
 
-        public PresupuestosController()
+        public PresupuestosController(IPresupuestoRepository repo,IProductoRepository repoprod)
         {
-            _repo = new PresupuestoRepository();
+            _repo = repo;
+            _productoRepo = repoprod;
         }
 
-        // GET: /Presupuestos
-        // Muestra la lista de todos los presupuestos
+        // === LISTADO ===
         [HttpGet]
         public IActionResult Index()
         {
@@ -23,8 +25,7 @@ namespace SistemaPresupuestos.Controllers
             return View(presupuestos);
         }
 
-        // GET: /Presupuestos/Details/5
-        // Muestra un presupuesto específico junto con sus productos asociados
+        // === DETALLE ===
         [HttpGet]
 public IActionResult Details(int id)
 {
@@ -32,73 +33,105 @@ public IActionResult Details(int id)
     if (presupuesto == null)
         return NotFound();
 
-    // cargar lista de productos disponibles para seleccionar
-    var productosRepo = new ProductoRepository();
-    var productos = productosRepo.GetAll();
+    // Convertir a ViewModel
+    var viewModel = new PresupuestoViewModel
+    {
+        IdPresupuesto = presupuesto.IdPresupuesto,
+        NombreDestinatario = presupuesto.NombreDestinatario,
+        FechaCreacion = DateTime.Parse(presupuesto.FechaCreacion),
+        Detalle = presupuesto.Detalle // este va si ya meti  List<DetallePresupuesto>
+    };
 
-    ViewBag.Productos = productos;
-    return View(presupuesto);
+    return View(viewModel);
 }
 
-
-        // GET: /Presupuestos/Create
-        // Muestra el formulario para crear un nuevo presupuesto
+        // === CREAR ===
         [HttpGet]
         public IActionResult Create()
         {
             return View(new Presupuestos());
         }
 
-        // POST: /Presupuestos/Create
-        // Guarda el nuevo presupuesto en la base de datos
         [HttpPost]
         public IActionResult Create(Presupuestos p)
         {
             if (!ModelState.IsValid)
-            {
-                return View(p); // Si hay errores, se muestra el formulario con los datos
-            }
+                return View(p);
 
-            _repo.Create(p); // Inserta el presupuesto en la DB
-            return RedirectToAction("Index");
+            _repo.Create(p);
+            return RedirectToAction(nameof(Index));
         }
 
-        // GET: /Presupuestos/Delete/5
-        // Muestra la vista de confirmación para eliminar un presupuesto
+        // === ELIMINAR ===
         [HttpGet]
         public IActionResult Delete(int id)
         {
             var presupuesto = _repo.GetById(id);
             if (presupuesto == null)
-            {
                 return NotFound();
-            }
+
             return View(presupuesto);
         }
 
-        // POST: /Presupuestos/Delete
-        // Elimina el presupuesto y sus detalles asociados
         [HttpPost, ActionName("Delete")]
         public IActionResult DeleteConfirmed(int id)
         {
             _repo.Delete(id);
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
         }
 
-        // POST: /Presupuestos/AddProduct
-        // Agrega un producto a un presupuesto ya existente (usa el método AddProduct del repo)
-        [HttpPost]
-        public IActionResult AddProduct(int idPresupuesto, int idProducto, int cantidad)
+        // === AGREGAR PRODUCTO  ===
+        // GET: Presupuestos/AgregarProducto/{id}
+        [HttpGet]
+        public IActionResult AgregarProducto(int id)
         {
-            try
+            // 1. Obtener productos para el dropdown
+            var productos = _productoRepo.GetAll();
+
+            // 2. Crear ViewModel
+            var model = new AgregarProductoViewModel
             {
-                _repo.AddProduct(idPresupuesto, idProducto, cantidad);
-                return RedirectToAction("Details", new { id = idPresupuesto });
-            }
-            catch
-            {
-                return BadRequest("Error al agregar producto al presupuesto");
-            }
+                IdPresupuesto = id,
+                ListaProductos = new SelectList(productos, "IdProducto", "Descripcion")
+            };
+
+            // 3. Enviar vista con el ViewModel
+            return View(model);
         }
+
+        // POST: Presupuestos/AgregarProducto
+       [HttpPost]
+public IActionResult AgregarProducto(AgregarProductoViewModel model)
+{
+    Console.WriteLine($"POST AgregarProducto recibido: IdPresupuesto={model.IdPresupuesto}, IdProducto={model.IdProducto}, Cantidad={model.Cantidad}");
+    Console.WriteLine($"ModelState válido: {ModelState.IsValid}");
+foreach (var error in ModelState)
+{
+    foreach (var subError in error.Value.Errors)
+    {
+        Console.WriteLine($"Error en {error.Key}: {subError.ErrorMessage}");
     }
+}
+
+
+            if (!ModelState.IsValid)
+            {
+                Console.WriteLine("ModelState inválido. Recargando vista...");
+                var productos = _productoRepo.GetAll();
+                model.ListaProductos = new SelectList(productos, "IdProducto", "Descripcion");
+                return View(model);
+            }
+
+    _repo.AddProduct(model.IdPresupuesto, model.IdProducto!.Value, model.Cantidad);
+    return RedirectToAction(nameof(Details), new { id = model.IdPresupuesto });
+}
+    
+
+      [HttpGet]
+        public IActionResult AccesoDenegado()
+        {
+           
+            return View();
+        }
+
 }

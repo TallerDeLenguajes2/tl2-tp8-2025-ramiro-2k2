@@ -2,7 +2,7 @@ using Microsoft.Data.Sqlite;
 using SistemaPresupuestos.Models;
 namespace SistemaPresupuestos.Repositories;
 
-public class ProductoRepository
+public class ProductoRepository:IProductoRepository
 {
     private readonly string connectionString = "Data Source=DB/Tienda.db";
 

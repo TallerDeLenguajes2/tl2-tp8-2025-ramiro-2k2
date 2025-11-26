@@ -1,11 +1,11 @@
-@model SistemaPresupuestos.Models.Presupuestos
+@model SistemaPresupuestos.Web.ViewModels.PresupuestoViewModel
 
-<h2>Detalle del Presupuesto</h2>
+<h2>Detalle del Presupuesto Nro @Model.IdPresupuesto</h2>
 
-<div class="card p-3">
+<div class="card p-3 mb-3">
     <p><strong>ID:</strong> @Model.IdPresupuesto</p>
     <p><strong>Destinatario:</strong> @Model.NombreDestinatario</p>
-    <p><strong>Fecha:</strong> @Model.FechaCreacion</p>
+    <p><strong>Fecha:</strong> @Model.FechaCreacion.ToShortDateString()</p>
 </div>
 
 <hr />
@@ -43,30 +43,13 @@ else
 
 <hr />
 
-<h3>Agregar Producto al Presupuesto</h3>
+<div class="d-flex gap-2">
+    <a asp-action="AgregarProducto" asp-route-id="@Model.IdPresupuesto" class="btn btn-success">
+        Agregar producto
+    </a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>
 
-<form asp-action="AddProduct" method="post">
-    <input type="hidden" name="idPresupuesto" value="@Model.IdPresupuesto" />
-
-    <div class="row mb-3">
-        <div class="col-md-6">
-            <label>Producto</label>
-            <select name="idProducto" class="form-control">
-                @* Esta lista se llena con los productos cargados en la base *@
-                @foreach (var prod in ViewBag.Productos as List<SistemaPresupuestos.Models.Producto>)
-                {
-                    <option value="@prod.IdProducto">@prod.Descripcion ($@prod.Precio)</option>
-                }
-            </select>
-        </div>
-        <div class="col-md-3">
-            <label>Cantidad</label>
-            <input type="number" name="cantidad" class="form-control" value="1" min="1" />
-        </div>
-        <div class="col-md-3 d-flex align-items-end">
-            <button type="submit" class="btn btn-success w-100">Agregar</button>
-        </div>
-    </div>
-</form>
-
-<a asp-action="Index" class="btn btn-secondary">Volver</a>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

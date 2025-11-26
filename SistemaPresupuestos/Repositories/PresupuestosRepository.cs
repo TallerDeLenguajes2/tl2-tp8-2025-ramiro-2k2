@@ -3,8 +3,7 @@ using SistemaPresupuestos.Models;
 
 namespace SistemaPresupuestos.Repositories;
 
-
-public class PresupuestoRepository
+public class PresupuestoRepository : IPresupuestoRepository
 {
     private readonly string connectionString = "Data Source=DB/Tienda.db";
 

@@ -40,10 +40,10 @@ D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Deb
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\SistemaPresupuestos.MvcApplicationPartsAssemblyInfo.cache
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\SistemaPresupuestos.RazorAssemblyInfo.cache
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\SistemaPresupuestos.RazorAssemblyInfo.cs
+D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\SistemaPresupuestos.sourcelink.json
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\scopedcss\bundle\SistemaPresupuestos.styles.css
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\scopedcss\projectbundle\SistemaPresupuestos.bundle.scp.css
-D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\7wroo4t5t9-b9sayid5wm.gz
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\mym8px3y3i-61n19gt1b8.gz
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\cp52tz6yon-xtxxf3hu2r.gz
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\a1ty74hn7n-bqjiyaj88i.gz
@@ -105,8 +105,9 @@ D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Deb
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\piiugk13z3-muycvpuwrr.gz
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\ojp4h4kxc5-87fc7y1x7t.gz
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\edhj24j5ua-mlv21k5csn.gz
-D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\qvep8u6ark-rzhhcsd5ow.gz
-D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\hbsdlxunzd-rzhhcsd5ow.gz
+D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\7wroo4t5t9-t3kkatdeak.gz
+D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\qvep8u6ark-d5lcoty94n.gz
+D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\compressed\hbsdlxunzd-d5lcoty94n.gz
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\staticwebassets.build.json
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\staticwebassets.build.json.cache
 D:\FACULTAD\Taller_Lenguaje2\tl2-tp8-2025-ramiro-2k2\SistemaPresupuestos\obj\Debug\net9.0\staticwebassets.development.json
